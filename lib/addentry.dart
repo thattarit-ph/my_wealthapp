@@ -118,7 +118,7 @@ class _AddEntryState extends State<AddEntry> {
                     ),
                   ),
                   SizedBox(height: 30,),
-                  Text("CATEGERY"),
+                  Text("helo"),
                 ],
               ),
             ),
