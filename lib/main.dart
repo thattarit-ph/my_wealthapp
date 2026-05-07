@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
         //appBarTheme: AppBarTheme(backgroundColor: Colors.brown,),
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
       ),
-      home: const AddEntry(),
+      home: const CreateAccount(),
     );
   }
 }

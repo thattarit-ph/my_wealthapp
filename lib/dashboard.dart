@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// -------------------------------
+// StatefulWidget หลัก: Dashboard
+// -------------------------------
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
 
@@ -11,11 +14,15 @@ class _DashboardState extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _buildAppBar(),
+      appBar: _buildAppBar(), // เรียกใช้ AppBar ที่แยกออกมา
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           const SizedBox(height: 50),
+
+          // -------------------------------
+          // ส่วนหัว: เดือน + คำอธิบาย
+          // -------------------------------
           const Text(
             "March 2024",
             style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
@@ -27,7 +34,9 @@ class _DashboardState extends State<Dashboard> {
           ),
           const SizedBox(height: 20),
 
+          // -------------------------------
           // ปุ่ม Add Entry
+          // -------------------------------
           Align(
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
@@ -42,9 +51,8 @@ class _DashboardState extends State<Dashboard> {
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
-                // เพิ่มบรรทัดนี้เพื่อให้ปุ่มพอดีกับเนื้อหา
                 children: [
-                  Icon(Icons.add, size: 20, fontWeight: FontWeight.bold),
+                  Icon(Icons.add, size: 20),
                   SizedBox(width: 5),
                   Text("Add Entry", style: TextStyle(fontSize: 15)),
                 ],
@@ -53,31 +61,32 @@ class _DashboardState extends State<Dashboard> {
           ),
           const SizedBox(height: 20),
 
-          // เรียกใช้ Custom Widget แทนการเขียน Container ซ้ำๆ
+          // -------------------------------
+          // Summary Cards (Income / Expenses)
+          // -------------------------------
           const SummaryCard(
             title: "Total Income",
             dateRange: "MARCH 1 - 31",
             amount: "\$15,700.00",
-
-
           ),
           const SizedBox(height: 10),
           const SummaryCard(
             title: "Total Expenses",
             dateRange: "MARCH 1 - 31",
             amount: "\$5,770.00",
-
-
           ),
           const SizedBox(height: 40),
 
+          // -------------------------------
+          // Transaction History
+          // -------------------------------
           const Text(
             "Transaction History",
             style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 15),
 
-          // แสดงรายการประวัติ
+          // สร้างรายการประวัติแบบ List.generate
           ...List.generate(
             5,
             (index) => const TransactionListItem(
@@ -90,10 +99,33 @@ class _DashboardState extends State<Dashboard> {
           ),
         ],
       ),
+
+      // -------------------------------
+      // Bottom Navigation Bar
+      // -------------------------------
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.green.shade900,
+        unselectedItemColor: Colors.brown,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard),
+            label: "DASHBOARD",
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: "HISTORY"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.add_box),
+            label: "ADD ENTRY",
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "PROFILE"),
+        ],
+      ),
     );
   }
 
-  // แยก AppBar ออกมาเป็น method เพื่อให้เมธอด build หลักไม่อ่านยาก
+  // -------------------------------
+  // AppBar แยกออกมาเป็น method
+  // -------------------------------
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       actions: const [
@@ -124,10 +156,9 @@ class _DashboardState extends State<Dashboard> {
   }
 }
 
-// -------------------------------------------------------------------
-// แยก Custom Widgets ออกมาด้านล่าง (หรือแยกไฟล์ใหม่ไปเลยในโปรเจกต์จริง)
-// -------------------------------------------------------------------
-
+// -------------------------------
+// Custom Widget: SummaryCard
+// -------------------------------
 class SummaryCard extends StatelessWidget {
   final String title;
   final String dateRange;
@@ -146,7 +177,7 @@ class SummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       height: 170,
       width: double.infinity,
-      // ปรับให้กว้างเต็มหน้าจอแทนฟิกซ์ 335
+      // กว้างเต็มหน้าจอ
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: Colors.brown, width: 0.5),
@@ -167,8 +198,9 @@ class SummaryCard extends StatelessWidget {
   }
 }
 
-//import 'package:flutter/material.dart';
-
+// -------------------------------
+// Custom Widget: TransactionListItem
+// -------------------------------
 class TransactionListItem extends StatelessWidget {
   final String date;
   final String title;
@@ -190,99 +222,83 @@ class TransactionListItem extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 0.5),
       decoration: BoxDecoration(
-        color: Colors.white, // เปลี่ยนเป็นสีขาวตามรูปตัวอย่าง
-        border: Border(
-          bottom: BorderSide(color: Colors.brown.shade100, width: 1),
-          left: BorderSide(color: Colors.brown.shade100, width: 1),
-          right: BorderSide(color: Colors.brown.shade100, width: 1),
-          top: BorderSide(color: Colors.brown.shade100, width: 1),
-
-        ),
+        color: Colors.white,
+        border: Border.all(color: Colors.brown.shade100, width: 1),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              // บังคับให้ Row กว้างอย่างน้อยเท่ากับขนาดหน้าจอ (minWidth)
-              constraints: BoxConstraints(minWidth: constraints.maxWidth),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 15,
-                  vertical: 15,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  // แยกฝั่งซ้าย-ขวา
-                  children: [
-                    // --- ฝั่งซ้าย: วันที่ + ไอคอน + ชื่อ ---
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 50,
-                          // กำหนดความกว้างคงที่ให้วันที่เพื่อให้ Column ตรงกัน
-                          child: Text(
-                            date,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: iconColor.withOpacity(0.2), // สีจางๆ ตามรูป
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(iconData, size: 20, color: iconColor),
-                        ),
-                        const SizedBox(width: 15),
-                        Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
 
-                    const SizedBox(width: 40), // ระยะห่างขั้นต่ำระหว่างสองฝั่ง
-                    // --- ฝั่งขวา: ยอดเงิน + ปุ่ม Action ---
-                    Row(
-                      children: [
-                        Text(
-                          amount,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: amount.contains('+')
-                                ? Colors.teal
-                                : Colors.red,
-                          ),
-                        ),
-                        const SizedBox(width: 15),
-                        Icon(
-                          Icons.edit_outlined,
-                          size: 20,
-                          color: Colors.grey[600],
-                        ),
-                        const SizedBox(width: 15),
-                        Icon(
-                          Icons.delete_outline,
-                          size: 20,
-                          color: Colors.grey[600],
-                        ),
-                      ],
+        // ✅ ใช้ SingleChildScrollView ครอบ Row โดยตรง
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // --- ฝั่งซ้าย: วันที่ + ไอคอน + ชื่อ ---
+              Row(
+                children: [
+                  SizedBox(
+                    width: 50,
+                    child: Text(
+                      date,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.grey,
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: iconColor.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(iconData, size: 20, color: iconColor),
+                  ),
+                  const SizedBox(width: 15),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-            ),
-          );
-        },
+
+              const SizedBox(width: 40),
+
+              // --- ฝั่งขวา: ยอดเงิน + ปุ่ม Action ---
+              Row(
+                children: [
+                  Text(
+                    amount,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: amount.contains('+') ? Colors.teal : Colors.red,
+                    ),
+                  ),
+                  const SizedBox(width: 15),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(
+                      Icons.edit_outlined,
+                      size: 20,
+                      color: Colors.grey[600],
+                    ),
+                  ),
+                  const SizedBox(width: 15),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Icons.delete, size: 20, color: Colors.grey[600]),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// StatefulWidget หลักของหน้า AddEntry
 class AddEntry extends StatefulWidget {
   const AddEntry({super.key});
 
@@ -11,151 +12,301 @@ class _AddEntryState extends State<AddEntry> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 2,
+      length: 2, // จำนวน Tab (Expense / Income)
       child: Scaffold(
-        appBar: appbar(),
+        appBar: appbar(), // เรียกใช้ AppBar ที่สร้างแยกไว้
 
         body: ListView(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
           children: [
+            // -------------------------------
+            // ส่วนบน: Transaction Amount + TabBar
+            // -------------------------------
             Container(
-              padding: EdgeInsets.all(30),
-              height: 300,
+              padding: const EdgeInsets.all(30),
+              height: 250,
               decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border(
-                  bottom: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                  left: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                  right: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                  top: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                ),
+                border: Border.all(color: Colors.brown.shade100, width: 0.5),
               ),
-
               child: Column(
                 children: [
+                  // TabBar สำหรับเลือก Expense / Income
                   Container(
-                    height: 30,
+                    height: 40,
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
                       borderRadius: BorderRadius.circular(5),
                     ),
                     child: TabBar(
+                      indicatorPadding: const EdgeInsets.symmetric(
+                        horizontal: -40,
+                        vertical: 3,
+                      ),
                       indicator: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      labelColor: Colors.green,
-                      unselectedLabelColor: Colors.brown,
-                      tabs: [
+                      labelColor: Colors.green.shade900,
+                      unselectedLabelColor: Colors.brown.shade200,
+                      tabs: const [
                         Tab(text: "EXPENSE"),
                         Tab(text: "INCOME"),
                       ],
                     ),
                   ),
 
-                  SizedBox(
-                    height: 100,
+                  // เนื้อหาในแต่ละ Tab
+                  Expanded(
                     child: TabBarView(
                       children: [
-                        Center(
-                          child: Text(
-                            "TRANSACTION AMOUNT",
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.brown.shade200,
-                            ),
-                          ),
-                        ),
-
-                        Center(
-                          child: Text(
-                            "TRANSACTION AMOUNT",
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.brown.shade200,
-                            ),
-                          ),
-                        ),
+                        _buildTransactionAmount(), // หน้า Expense
+                        _buildTransactionAmount(), // หน้า Income
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 30),
+
+            const SizedBox(height: 30),
+
+            // -------------------------------
+            // ส่วนกลาง: Form (Date, Quick Select, Memo)
+            // -------------------------------
             Container(
-              padding: EdgeInsets.all(30),
-              height: 500,
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 30),
               decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border(
-                  bottom: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                  left: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                  right: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                  top: BorderSide(color: Colors.brown.shade100, width: 0.5),
-                ),
+                border: Border.all(color: Colors.brown.shade100, width: 0.5),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("TRANSATION DATE"),
-                  SizedBox(height: 10),
+                  // Transaction Date
+                  const Text(
+                    "TRANSACTION DATE",
+                    style: TextStyle(fontWeight: FontWeight.w400),
+                  ),
+                  const SizedBox(height: 10),
                   TextField(
-                    keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      suffixIcon: Icon(Icons.date_range),
+                      suffixIcon: IconButton(
+                        onPressed: () {},
+                        icon: const Icon(Icons.date_range),
+                      ),
                       hintText: "10/21/2024",
-                      hintStyle: TextStyle(
+                      hintStyle: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w100,
                       ),
-                      border: OutlineInputBorder(),
-                      enabledBorder: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 10,
                         vertical: 2,
                       ),
                     ),
                   ),
-                  SizedBox(height: 30,),
-                  Text("helo"),
+
+                  const SizedBox(height: 20),
+
+                  // Quick Select
+                  const Text(
+                    "QUICK SELECT",
+                    style: TextStyle(fontWeight: FontWeight.w400),
+                  ),
+                  const SizedBox(height: 10),
+                  GridView.count(
+                    shrinkWrap: true,
+                    // ให้ GridView หดตามเนื้อหา
+                    physics: const NeverScrollableScrollPhysics(),
+                    // ปิด scroll
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 20,
+                    mainAxisSpacing: 20,
+                    children: [
+                      _buildQuickButton(Icons.shopping_basket, "Groceries"),
+                      _buildQuickButton(Icons.restaurant, "Dining"),
+                      _buildQuickButton(Icons.home, "Housing"),
+                      _buildQuickButton(Icons.directions_car, "Transport"),
+                    ],
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Memo / Notes
+                  const Text(
+                    "MEMO / NOTES",
+                    style: TextStyle(fontWeight: FontWeight.w400),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    maxLines: 4,
+                    decoration: InputDecoration(
+                      hintText: "Additional details about this entry…",
+                      hintStyle: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey.shade400,
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide(
+                          color: Colors.brown.shade100,
+                          width: 1,
+                        ),
+                      ),
+                      contentPadding: const EdgeInsets.all(12),
+                    ),
+                  ),
                 ],
               ),
             ),
+
+            const SizedBox(height: 20),
+
+            // -------------------------------
+            // ปุ่ม Save Entry
+            // -------------------------------
+            Align(
+              alignment: Alignment.center,
+              child: ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.brown[900],
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  minimumSize: const Size(354, 60),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.save, size: 30),
+                    SizedBox(width: 10),
+                    Text(
+                      "Save Entry",
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+
+        // -------------------------------
+        // Bottom Navigation Bar
+        // -------------------------------
+        bottomNavigationBar: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.green.shade900,
+          unselectedItemColor: Colors.brown,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard),
+              label: "DASHBOARD",
+            ),
+            BottomNavigationBarItem(icon: Icon(Icons.book), label: "HISTORY"),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.add_box),
+              label: "ADD ENTRY",
+            ),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: "PROFILE"),
           ],
         ),
       ),
     );
   }
 
-  void iris() {}
+  // -------------------------------
+  // ฟังก์ชันย่อย: Transaction Amount
+  // -------------------------------
+  Widget _buildTransactionAmount() {
+    return Column(
+      children: [
+        const SizedBox(height: 30),
+        const Text("TRANSACTION AMOUNT", style: TextStyle(fontSize: 18)),
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            const Text("\$", style: TextStyle(fontSize: 20)),
+            const SizedBox(width: 90),
+            Text(
+              "0.00",
+              style: TextStyle(fontSize: 50, color: Colors.brown.shade100),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 
+  // -------------------------------
+  // ฟังก์ชันย่อย: Quick Select Button
+  // -------------------------------
+  Widget _buildQuickButton(IconData icon, String label) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(color: Colors.brown.shade100),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      ),
+      onPressed: () {},
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 20, color: Colors.green.shade900),
+          const SizedBox(width: 10),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: Colors.brown,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // -------------------------------
+  // ฟังก์ชันย่อย: AppBar
+  // -------------------------------
   AppBar appbar() {
     return AppBar(
       toolbarHeight: 60,
       elevation: 2,
       shadowColor: Colors.brown.shade100,
-
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Center(
-            child: Text(
-              "New Entry",
-              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
+      title: const Text(
+        "New Entry",
+        style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
       ),
       actions: [
         IconButton(
           onPressed: () {},
-          icon: Icon(Icons.check_circle_outline, color: Colors.brown, size: 35),
+          icon: const Icon(
+            Icons.check_circle_outline,
+            color: Colors.brown,
+            size: 30,
+          ),
         ),
       ],
       leading: IconButton(
         onPressed: () {},
-        icon: Icon(Icons.arrow_back, size: 35),
+        icon: const Icon(Icons.arrow_back, size: 35),
       ),
     );
   }
