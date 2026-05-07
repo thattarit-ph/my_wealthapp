@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LoginMyapp extends StatefulWidget {
   const LoginMyapp({super.key});
@@ -17,16 +18,16 @@ class _LoginMyappState extends State<LoginMyapp> {
         title: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.account_balance, size: 48),
+            const Icon(Icons.account_balance, size: 50),
             SizedBox(height: 20),
-            const Text(
+            Text(
               "Wealth Ledger",
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+              style: GoogleFonts.gravitasOne(fontSize: 30,fontWeight: FontWeight.w300),
             ),
             SizedBox(height: 20),
             const Text(
               "Professional Management",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(fontSize: 16,fontWeight: FontWeight.w500),
             ),
             //SizedBox(height: 20,)
           ],
@@ -42,9 +43,9 @@ class _LoginMyappState extends State<LoginMyapp> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   "Email Address",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
                 ),
                 SizedBox(height: 6),
                 TextField(
@@ -66,9 +67,9 @@ class _LoginMyappState extends State<LoginMyapp> {
                 ),
 
                 SizedBox(height: 30),
-                const Text(
+                Text(
                   "Secure Password",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
                 ),
                 SizedBox(height: 6),
                 TextField(
@@ -108,7 +109,7 @@ class _LoginMyappState extends State<LoginMyapp> {
                     const SizedBox(width: 10),
                     Text(
                       "Remember device",
-                      style: TextStyle(color: Colors.brown, fontSize: 17),
+                      style: TextStyle(color: Colors.brown, fontSize: 17,fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(width: 10),
                     TextButton(
@@ -138,15 +139,15 @@ class _LoginMyappState extends State<LoginMyapp> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.max,
                     children: [
-                      const Text(
+                      Text(
                         "Access Ledger",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                        style: GoogleFonts.archivoBlack(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w300,
                         ),
                       ),
                       SizedBox(width: 10),
-                      Icon(Icons.arrow_forward, size: 20),
+                      Icon(Icons.arrow_forward, size: 25,fontWeight: FontWeight.w900),
                     ],
                   ),
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 // StatefulWidget หลักของหน้า AddEntry
 class AddEntry extends StatefulWidget {
@@ -40,16 +41,17 @@ class _AddEntryState extends State<AddEntry> {
                     ),
                     child: TabBar(
                       indicatorPadding: const EdgeInsets.symmetric(
-                        horizontal: -40,
+                        horizontal: -25,
                         vertical: 3,
                       ),
                       indicator: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(5),
                       ),
                       labelColor: Colors.green.shade900,
-                      unselectedLabelColor: Colors.brown.shade200,
-                      tabs: const [
+                      unselectedLabelColor: Colors.brown.shade400,
+                      labelStyle: GoogleFonts.archivoBlack(fontSize: 18),
+                      tabs:  [
                         Tab(text: "EXPENSE"),
                         Tab(text: "INCOME"),
                       ],
@@ -86,7 +88,7 @@ class _AddEntryState extends State<AddEntry> {
                   // Transaction Date
                   const Text(
                     "TRANSACTION DATE",
-                    style: TextStyle(fontWeight: FontWeight.w400),
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
                   TextField(
@@ -113,7 +115,7 @@ class _AddEntryState extends State<AddEntry> {
                   // Quick Select
                   const Text(
                     "QUICK SELECT",
-                    style: TextStyle(fontWeight: FontWeight.w400),
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
                   GridView.count(
@@ -137,7 +139,7 @@ class _AddEntryState extends State<AddEntry> {
                   // Memo / Notes
                   const Text(
                     "MEMO / NOTES",
-                    style: TextStyle(fontWeight: FontWeight.w400),
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
                   TextField(
@@ -184,14 +186,14 @@ class _AddEntryState extends State<AddEntry> {
                   ),
                   minimumSize: const Size(354, 60),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.save, size: 30),
-                    SizedBox(width: 10),
+                    const Icon(Icons.save, size: 30),
+                    const SizedBox(width: 10),
                     Text(
                       "Save Entry",
-                      style: TextStyle(
+                      style: GoogleFonts.gravitasOne(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
@@ -207,15 +209,21 @@ class _AddEntryState extends State<AddEntry> {
         // Bottom Navigation Bar
         // -------------------------------
         bottomNavigationBar: BottomNavigationBar(
+
           type: BottomNavigationBarType.fixed,
           selectedItemColor: Colors.green.shade900,
           unselectedItemColor: Colors.brown,
-          items: const [
+          selectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
+          unselectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
+
+          items:  const[
             BottomNavigationBarItem(
               icon: Icon(Icons.dashboard),
               label: "DASHBOARD",
+
             ),
-            BottomNavigationBarItem(icon: Icon(Icons.book), label: "HISTORY"),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.book), label: "HISTORY"),
             BottomNavigationBarItem(
               icon: Icon(Icons.add_box),
               label: "ADD ENTRY",
@@ -233,16 +241,16 @@ class _AddEntryState extends State<AddEntry> {
   Widget _buildTransactionAmount() {
     return Column(
       children: [
-        const SizedBox(height: 30),
-        const Text("TRANSACTION AMOUNT", style: TextStyle(fontSize: 18)),
+        const SizedBox(height: 20),
+        Text("TRANSACTION AMOUNT", style: TextStyle(fontSize: 20,color: Colors.brown.shade400)),
         const SizedBox(height: 20),
         Row(
           children: [
-            const Text("\$", style: TextStyle(fontSize: 20)),
+            Text("\$", style: GoogleFonts.gravitasOne(fontSize: 30,color: Colors.brown.shade200)),
             const SizedBox(width: 90),
             Text(
               "0.00",
-              style: TextStyle(fontSize: 50, color: Colors.brown.shade100),
+              style: GoogleFonts.gravitasOne(fontSize: 50, color: Colors.brown.shade50),
             ),
           ],
         ),
@@ -290,16 +298,16 @@ class _AddEntryState extends State<AddEntry> {
       toolbarHeight: 60,
       elevation: 2,
       shadowColor: Colors.brown.shade100,
-      title: const Text(
+      title:  Text(
         "New Entry",
-        style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+        style: GoogleFonts.gravitasOne(fontSize: 25, fontWeight: FontWeight.bold,color: Colors.brown.shade900,),
       ),
       actions: [
         IconButton(
           onPressed: () {},
-          icon: const Icon(
+          icon:  Icon(
             Icons.check_circle_outline,
-            color: Colors.brown,
+            color: Colors.brown.shade900,
             size: 30,
           ),
         ),

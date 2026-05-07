@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 // -------------------------------
 // StatefulWidget หลัก: Dashboard
@@ -23,9 +24,9 @@ class _DashboardState extends State<Dashboard> {
           // -------------------------------
           // ส่วนหัว: เดือน + คำอธิบาย
           // -------------------------------
-          const Text(
+          Text(
             "March 2024",
-            style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
+            style:GoogleFonts.gravitasOne(fontSize: 30,),
           ),
           const SizedBox(height: 6),
           const Text(
@@ -49,12 +50,12 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 minimumSize: const Size(150, 50),
               ),
-              child: const Row(
+              child:  Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.add, size: 20),
+                  Icon(Icons.add, size: 20,fontWeight: FontWeight.bold),
                   SizedBox(width: 5),
-                  Text("Add Entry", style: TextStyle(fontSize: 15)),
+                  Text("Add Entry", style: GoogleFonts.archivoBlack(fontSize: 15)),
                 ],
               ),
             ),
@@ -80,9 +81,9 @@ class _DashboardState extends State<Dashboard> {
           // -------------------------------
           // Transaction History
           // -------------------------------
-          const Text(
+          Text(
             "Transaction History",
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            style: GoogleFonts.archivoBlack(fontSize: 20,),
           ),
           const SizedBox(height: 15),
 
@@ -107,6 +108,8 @@ class _DashboardState extends State<Dashboard> {
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.green.shade900,
         unselectedItemColor: Colors.brown,
+        selectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
+        unselectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.dashboard),
@@ -130,25 +133,25 @@ class _DashboardState extends State<Dashboard> {
     return AppBar(
       actions: const [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 35),
-          child: FlutterLogo(size: 30),
+          padding: EdgeInsets.symmetric(horizontal: 30),
+          child: FlutterLogo(size: 20),
         ),
       ],
       toolbarHeight: 50,
       backgroundColor: Colors.white,
       shadowColor: Colors.brown[100],
       elevation: 3,
-      title: const Row(
+      title: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.all(13),
             child: Icon(Icons.account_balance, size: 25),
           ),
-          SizedBox(width: 5),
+          const SizedBox(width: 5),
           Text(
             "HERITAGE FINANCE",
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+            style: GoogleFonts.archivoBlack( fontSize: 20),
           ),
         ],
       ),

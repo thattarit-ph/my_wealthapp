@@ -4,6 +4,7 @@ import 'addentry.dart';
 import 'create_account.dart';
 import 'dashboard.dart';
 import 'login_myapp.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp());

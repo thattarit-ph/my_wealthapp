@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 // -------------------------------
 // StatefulWidget หลัก: CreateAccount
@@ -20,27 +21,27 @@ class _CreateAccountState extends State<CreateAccount> {
       appBar: AppBar(
         toolbarHeight: 200, // กำหนดความสูงของ AppBar ให้มากขึ้น
         title: Padding(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // โลโก้ + ชื่อแอป
               Row(
-                children: const [
-                  Icon(Icons.account_balance, size: 30),
+                children:  [
+                  Icon(Icons.account_balance, size: 40),
                   SizedBox(width: 5),
                   Text(
                     "Wealth Ledger",
-                    style: TextStyle(fontSize: 29, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.gravitasOne(fontSize: 26),
                   ),
                 ],
               ),
               const SizedBox(height: 45),
 
               // หัวข้อ Create Account
-              const Text(
+              Text(
                 "Create Account",
-                style: TextStyle(fontSize: 45, fontWeight: FontWeight.bold),
+                style: GoogleFonts.archivoBlack(fontSize: 35),
               ),
               const SizedBox(height: 1),
 
@@ -49,7 +50,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 "Establish your secure client portal to begin precise asset tracking.",
                 softWrap: true,
                 overflow: TextOverflow.visible,
-                style: TextStyle(fontSize: 20),
+                style: TextStyle(fontSize: 20,fontWeight: FontWeight.w300),
               ),
             ],
           ),
@@ -62,14 +63,14 @@ class _CreateAccountState extends State<CreateAccount> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(25),
+            padding: const EdgeInsets.all(35),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Full name
-                const Text(
+                Text(
                   "Full name",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
                 ),
                 const SizedBox(height: 0.5),
                 TextField(
@@ -92,9 +93,9 @@ class _CreateAccountState extends State<CreateAccount> {
                 const SizedBox(height: 10),
 
                 // Professional Email
-                const Text(
+                Text(
                   "Professional Email",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
                 ),
                 const SizedBox(height: 0.5),
                 TextField(
@@ -117,9 +118,9 @@ class _CreateAccountState extends State<CreateAccount> {
                 const SizedBox(height: 10),
 
                 // Secure Password
-                const Text(
+                Text(
                   "Secure Password",
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
                 ),
                 const SizedBox(height: 0.5),
                 TextField(
@@ -154,16 +155,14 @@ class _CreateAccountState extends State<CreateAccount> {
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
+                    children: [
                       Text(
                         "Create Account",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                        style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w300, fontSize: 16),
                         ),
-                      ),
+
                       SizedBox(width: 10),
-                      Icon(Icons.arrow_forward, size: 20),
+                      Icon(Icons.arrow_forward, size: 20,fontWeight: FontWeight.w900),
                     ],
                   ),
                 ),
