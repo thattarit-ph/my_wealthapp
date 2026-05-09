@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:my_wealthapp/addentry.dart';
 import 'package:my_wealthapp/dashboard.dart';
 import 'history.dart';
-
+import 'profile.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,8 +19,7 @@ class _MainScreenState extends State<MainScreen> {
     Dashboard(),
     History(),
     AddEntry(),
-    AddEntry(),
-    //ProfilePage(),
+    Profile(),
   ];
 
   void _onItemTapped(int index) {

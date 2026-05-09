@@ -6,8 +6,8 @@ import 'dashboard.dart';
 import 'history.dart';
 import 'login_myapp.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import 'main_screen.dart';
+import 'profile.dart';
 
 void main() {
   runApp(const MyApp());
@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
         //appBarTheme: AppBarTheme(backgroundColor: Colors.brown,),
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
       ),
-      home: const MainScreen (),
+      home: const MainScreen(),
     );
   }
 }
