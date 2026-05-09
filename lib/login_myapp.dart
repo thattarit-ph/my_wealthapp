@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'dashboard.dart';
+
 class LoginMyapp extends StatefulWidget {
   const LoginMyapp({super.key});
 
@@ -15,6 +17,8 @@ class _LoginMyappState extends State<LoginMyapp> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+
         title: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -22,12 +26,15 @@ class _LoginMyappState extends State<LoginMyapp> {
             SizedBox(height: 20),
             Text(
               "Wealth Ledger",
-              style: GoogleFonts.gravitasOne(fontSize: 30,fontWeight: FontWeight.w300),
+              style: GoogleFonts.gravitasOne(
+                fontSize: 30,
+                fontWeight: FontWeight.w300,
+              ),
             ),
             SizedBox(height: 20),
             const Text(
               "Professional Management",
-              style: TextStyle(fontSize: 16,fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             //SizedBox(height: 20,)
           ],
@@ -45,7 +52,10 @@ class _LoginMyappState extends State<LoginMyapp> {
               children: [
                 Text(
                   "Email Address",
-                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(
+                    fontWeight: FontWeight.w100,
+                    fontSize: 16,
+                  ),
                 ),
                 SizedBox(height: 6),
                 TextField(
@@ -69,7 +79,10 @@ class _LoginMyappState extends State<LoginMyapp> {
                 SizedBox(height: 30),
                 Text(
                   "Secure Password",
-                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(
+                    fontWeight: FontWeight.w100,
+                    fontSize: 16,
+                  ),
                 ),
                 SizedBox(height: 6),
                 TextField(
@@ -109,7 +122,11 @@ class _LoginMyappState extends State<LoginMyapp> {
                     const SizedBox(width: 10),
                     Text(
                       "Remember device",
-                      style: TextStyle(color: Colors.brown, fontSize: 17,fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        color: Colors.brown,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     TextButton(
@@ -126,7 +143,14 @@ class _LoginMyappState extends State<LoginMyapp> {
                 ),
 
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const Dashboard(),
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.brown[900],
                     foregroundColor: Colors.white,
@@ -147,7 +171,11 @@ class _LoginMyappState extends State<LoginMyapp> {
                         ),
                       ),
                       SizedBox(width: 10),
-                      Icon(Icons.arrow_forward, size: 25,fontWeight: FontWeight.w900),
+                      Icon(
+                        Icons.arrow_forward,
+                        size: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ],
                   ),
                 ),

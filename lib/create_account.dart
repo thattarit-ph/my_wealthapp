@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'login_myapp.dart';
+
 // -------------------------------
 // StatefulWidget หลัก: CreateAccount
 // -------------------------------
@@ -27,7 +29,7 @@ class _CreateAccountState extends State<CreateAccount> {
             children: [
               // โลโก้ + ชื่อแอป
               Row(
-                children:  [
+                children: [
                   Icon(Icons.account_balance, size: 40),
                   SizedBox(width: 5),
                   Text(
@@ -50,7 +52,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 "Establish your secure client portal to begin precise asset tracking.",
                 softWrap: true,
                 overflow: TextOverflow.visible,
-                style: TextStyle(fontSize: 20,fontWeight: FontWeight.w300),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w300),
               ),
             ],
           ),
@@ -70,7 +72,10 @@ class _CreateAccountState extends State<CreateAccount> {
                 // Full name
                 Text(
                   "Full name",
-                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(
+                    fontWeight: FontWeight.w100,
+                    fontSize: 16,
+                  ),
                 ),
                 const SizedBox(height: 0.5),
                 TextField(
@@ -95,7 +100,10 @@ class _CreateAccountState extends State<CreateAccount> {
                 // Professional Email
                 Text(
                   "Professional Email",
-                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(
+                    fontWeight: FontWeight.w100,
+                    fontSize: 16,
+                  ),
                 ),
                 const SizedBox(height: 0.5),
                 TextField(
@@ -120,7 +128,10 @@ class _CreateAccountState extends State<CreateAccount> {
                 // Secure Password
                 Text(
                   "Secure Password",
-                  style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w100, fontSize: 16),
+                  style: GoogleFonts.archivoBlack(
+                    fontWeight: FontWeight.w100,
+                    fontSize: 16,
+                  ),
                 ),
                 const SizedBox(height: 0.5),
                 TextField(
@@ -144,7 +155,15 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 // ปุ่ม Create Account
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginMyapp(),
+                      ),
+                    );
+                  },
+
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.brown[900],
                     foregroundColor: Colors.white,
@@ -158,11 +177,18 @@ class _CreateAccountState extends State<CreateAccount> {
                     children: [
                       Text(
                         "Create Account",
-                        style: GoogleFonts.archivoBlack(fontWeight: FontWeight.w300, fontSize: 16),
+                        style: GoogleFonts.archivoBlack(
+                          fontWeight: FontWeight.w300,
+                          fontSize: 16,
                         ),
+                      ),
 
                       SizedBox(width: 10),
-                      Icon(Icons.arrow_forward, size: 20,fontWeight: FontWeight.w900),
+                      Icon(
+                        Icons.arrow_forward,
+                        size: 20,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ],
                   ),
                 ),
@@ -178,7 +204,14 @@ class _CreateAccountState extends State<CreateAccount> {
                       style: TextStyle(color: Colors.brown, fontSize: 17),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginMyapp(),
+                          ),
+                        );
+                      },
                       child: Text(
                         "Sign in",
                         style: TextStyle(

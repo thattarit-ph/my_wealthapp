@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'addentry.dart';
+
 
 // -------------------------------
 // StatefulWidget หลัก: Dashboard
@@ -24,10 +26,7 @@ class _DashboardState extends State<Dashboard> {
           // -------------------------------
           // ส่วนหัว: เดือน + คำอธิบาย
           // -------------------------------
-          Text(
-            "March 2024",
-            style:GoogleFonts.gravitasOne(fontSize: 30,),
-          ),
+          Text("March 2024", style: GoogleFonts.gravitasOne(fontSize: 30)),
           const SizedBox(height: 6),
           const Text(
             "Monthly summary of recorded transactions.",
@@ -41,7 +40,12 @@ class _DashboardState extends State<Dashboard> {
           Align(
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AddEntry()),
+                );
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.brown[900],
                 foregroundColor: Colors.white,
@@ -50,12 +54,15 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 minimumSize: const Size(150, 50),
               ),
-              child:  Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.add, size: 20,fontWeight: FontWeight.bold),
+                  Icon(Icons.add, size: 20, fontWeight: FontWeight.bold),
                   SizedBox(width: 5),
-                  Text("Add Entry", style: GoogleFonts.archivoBlack(fontSize: 15)),
+                  Text(
+                    "Add Entry",
+                    style: GoogleFonts.archivoBlack(fontSize: 15),
+                  ),
                 ],
               ),
             ),
@@ -83,7 +90,7 @@ class _DashboardState extends State<Dashboard> {
           // -------------------------------
           Text(
             "Transaction History",
-            style: GoogleFonts.archivoBlack(fontSize: 20,),
+            style: GoogleFonts.archivoBlack(fontSize: 20),
           ),
           const SizedBox(height: 15),
 
@@ -104,25 +111,7 @@ class _DashboardState extends State<Dashboard> {
       // -------------------------------
       // Bottom Navigation Bar
       // -------------------------------
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.green.shade900,
-        unselectedItemColor: Colors.brown,
-        selectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
-        unselectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard),
-            label: "DASHBOARD",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: "HISTORY"),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_box),
-            label: "ADD ENTRY",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "PROFILE"),
-        ],
-      ),
+
     );
   }
 
@@ -131,6 +120,7 @@ class _DashboardState extends State<Dashboard> {
   // -------------------------------
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
+      automaticallyImplyLeading: false,
       actions: const [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 30),
@@ -151,7 +141,7 @@ class _DashboardState extends State<Dashboard> {
           const SizedBox(width: 5),
           Text(
             "HERITAGE FINANCE",
-            style: GoogleFonts.archivoBlack( fontSize: 20),
+            style: GoogleFonts.archivoBlack(fontSize: 20),
           ),
         ],
       ),

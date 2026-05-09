@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'dashboard.dart';
 
 // StatefulWidget หลักของหน้า AddEntry
 class AddEntry extends StatefulWidget {
@@ -51,7 +52,7 @@ class _AddEntryState extends State<AddEntry> {
                       labelColor: Colors.green.shade900,
                       unselectedLabelColor: Colors.brown.shade400,
                       labelStyle: GoogleFonts.archivoBlack(fontSize: 18),
-                      tabs:  [
+                      tabs: [
                         Tab(text: "EXPENSE"),
                         Tab(text: "INCOME"),
                       ],
@@ -177,7 +178,12 @@ class _AddEntryState extends State<AddEntry> {
             Align(
               alignment: Alignment.center,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const Dashboard()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.brown[900],
                   foregroundColor: Colors.white,
@@ -208,29 +214,7 @@ class _AddEntryState extends State<AddEntry> {
         // -------------------------------
         // Bottom Navigation Bar
         // -------------------------------
-        bottomNavigationBar: BottomNavigationBar(
 
-          type: BottomNavigationBarType.fixed,
-          selectedItemColor: Colors.green.shade900,
-          unselectedItemColor: Colors.brown,
-          selectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
-          unselectedLabelStyle: GoogleFonts.archivoBlack(fontSize: 10),
-
-          items:  const[
-            BottomNavigationBarItem(
-              icon: Icon(Icons.dashboard),
-              label: "DASHBOARD",
-
-            ),
-            BottomNavigationBarItem(
-                icon: Icon(Icons.book), label: "HISTORY"),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.add_box),
-              label: "ADD ENTRY",
-            ),
-            BottomNavigationBarItem(icon: Icon(Icons.person), label: "PROFILE"),
-          ],
-        ),
       ),
     );
   }
@@ -242,15 +226,27 @@ class _AddEntryState extends State<AddEntry> {
     return Column(
       children: [
         const SizedBox(height: 20),
-        Text("TRANSACTION AMOUNT", style: TextStyle(fontSize: 20,color: Colors.brown.shade400)),
+        Text(
+          "TRANSACTION AMOUNT",
+          style: TextStyle(fontSize: 20, color: Colors.brown.shade400),
+        ),
         const SizedBox(height: 20),
         Row(
           children: [
-            Text("\$", style: GoogleFonts.gravitasOne(fontSize: 30,color: Colors.brown.shade200)),
+            Text(
+              "\$",
+              style: GoogleFonts.gravitasOne(
+                fontSize: 30,
+                color: Colors.brown.shade200,
+              ),
+            ),
             const SizedBox(width: 90),
             Text(
               "0.00",
-              style: GoogleFonts.gravitasOne(fontSize: 50, color: Colors.brown.shade50),
+              style: GoogleFonts.gravitasOne(
+                fontSize: 50,
+                color: Colors.brown.shade50,
+              ),
             ),
           ],
         ),
@@ -298,22 +294,21 @@ class _AddEntryState extends State<AddEntry> {
       toolbarHeight: 60,
       elevation: 2,
       shadowColor: Colors.brown.shade100,
-      title:  Text(
+      title: Text(
         "New Entry",
-        style: GoogleFonts.gravitasOne(fontSize: 25, fontWeight: FontWeight.bold,color: Colors.brown.shade900,),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () {},
-          icon:  Icon(
-            Icons.check_circle_outline,
-            color: Colors.brown.shade900,
-            size: 30,
-          ),
+        style: GoogleFonts.gravitasOne(
+          fontSize: 25,
+          fontWeight: FontWeight.bold,
+          color: Colors.brown.shade900,
         ),
-      ],
+      ),
       leading: IconButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const Dashboard()),
+          );
+        },
         icon: const Icon(Icons.arrow_back, size: 35),
       ),
     );

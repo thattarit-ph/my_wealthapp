@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'addentry.dart';
 import 'create_account.dart';
 import 'dashboard.dart';
+import 'history.dart';
 import 'login_myapp.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'main_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,7 +25,7 @@ class MyApp extends StatelessWidget {
         //appBarTheme: AppBarTheme(backgroundColor: Colors.brown,),
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
       ),
-      home: const CreateAccount(),
+      home: const MainScreen (),
     );
   }
 }
